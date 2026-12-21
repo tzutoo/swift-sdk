@@ -1,7 +1,7 @@
 import Foundation
 import Logging
 
-#if !os(Linux)
+#if canImport(EventSource)
     import EventSource
 #endif
 
@@ -563,7 +563,7 @@ public actor HTTPClientTransport: Transport {
         #endif
     }
 
-    #if !os(Linux)
+    #if canImport(EventSource)
         private func connectToEventStream() async throws {
             guard isConnected else {
                 logger.debug("⚠️ Skipping connectToEventStream - transport not connected")
